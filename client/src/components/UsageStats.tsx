@@ -1,4 +1,19 @@
-export const UsageStats = ({ usage, cost }) => {
+interface Usage {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+}
+
+interface Cost {
+  totalCost: number;
+}
+
+interface UsageStatsProps {
+  usage: Usage;
+  cost: Cost;
+}
+
+export const UsageStats: React.FC<UsageStatsProps> = ({ usage, cost }) => {
   if (!usage || !cost) return null;
 
   return (

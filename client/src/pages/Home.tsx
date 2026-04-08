@@ -1,14 +1,38 @@
 import { useState } from "react";
-import { EmailForm } from "../components/EmailForm.jsx";
-import { ResultCard } from "../components/ResultCard.jsx";
-import { UsageStats } from "../components/UsageStats.jsx";
+import { EmailForm } from "../components/EmailForm.tsx";
+import { ResultCard } from "../components/ResultCard.tsx";
+import { UsageStats } from "../components/UsageStats.tsx";
+
+interface Versions {
+  formal: string;
+  consultative: string;
+  urgent: string;
+}
+
+interface Usage {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+}
+
+interface Cost {
+  inputCost: number;
+  outputCost: number;
+  totalCost: number;
+}
+
+interface ImprovementResult {
+  versions: Versions;
+  usage: Usage;
+  cost: Cost;
+}
 
 const Home = () => {
-  const [results, setResults] = useState(null);
-  const [error, setError] = useState(null);
+  const [results, setResults] = useState<ImprovementResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleImproveEmail = async (email) => {
+  const handleImproveEmail = async (email: string) => {
     setIsLoading(true);
     setError(null);
     setResults(null);
@@ -29,7 +53,7 @@ const Home = () => {
       }
 
       setResults(data);
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message);
     } finally {
       setIsLoading(false);

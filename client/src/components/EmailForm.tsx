@@ -1,10 +1,15 @@
 import { useState } from "react";
-import { Loader } from "./Loader.jsx";
+import { Loader } from "./Loader.tsx";
 
-export const EmailForm = ({ onSubmit, isLoading }) => {
+interface EmailFormProps {
+  onSubmit: (content: string) => void;
+  isLoading: boolean;
+}
+
+export const EmailForm: React.FC<EmailFormProps> = ({ onSubmit, isLoading }) => {
   const [content, setContent] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (content.trim()) {
       onSubmit(content);

@@ -1,4 +1,9 @@
-export const ResultCard = ({ title, content }) => {
+interface ResultCardProps {
+  title: string;
+  content: string;
+}
+
+export const ResultCard: React.FC<ResultCardProps> = ({ title, content }) => {
   const handleCopy = () => {
     navigator.clipboard.writeText(content);
   };
