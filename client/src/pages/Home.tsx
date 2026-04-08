@@ -68,7 +68,7 @@ const Home = () => {
             AI Sales Email <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Improver</span>
           </h1>
           <p className="text-xl text-slate-600 font-medium">
-            Generate better sales emails instantly using AI
+            Generate better sales emails instantly using AI...
           </p>
         </header>
 
@@ -90,7 +90,7 @@ const Home = () => {
               <ResultCard title="Consultative" content={results.versions.consultative} />
               <ResultCard title="Urgent" content={results.versions.urgent} />
             </div>
-            
+
             <UsageStats usage={results.usage} cost={results.cost} />
           </div>
         )}
